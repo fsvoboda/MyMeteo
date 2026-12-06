@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>fr</string>
 	<key>CFBundleDisplayName</key>
-	<string>Météo CarPlay</string>
+	<string>MyMeteo</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -21,7 +21,7 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Météo CarPlay utilise votre position pour afficher la météo de votre commune dans le widget.</string>
+	<string>MyMeteo utilise votre position pour afficher la météo de votre commune dans le widget.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 </dict>

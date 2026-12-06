@@ -9,7 +9,7 @@ struct MeteoWidget: Widget {
             MeteoWidgetView(entry: entry)
                 .containerBackground(.black, for: .widget)
         }
-        .configurationDisplayName("Météo CarPlay")
+        .configurationDisplayName("MyMeteo")
         .description("Météo de votre commune, de votre région et vigilance nationale.")
         // Petite taille seulement : c'est celle de CarPlay. Pas de .disfavoredLocations.
         .supportedFamilies([.systemSmall])

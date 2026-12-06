@@ -11,9 +11,9 @@ struct ContentView: View {
             Image(systemName: "cloud.sun.fill")
                 .font(.system(size: 64))
                 .symbolRenderingMode(.multicolor)
-            Text("Météo CarPlay")
+            Text("MyMeteo")
                 .font(.largeTitle.bold())
-            Text("Cette app sert uniquement à autoriser la position. Le widget « Météo CarPlay » se charge du reste.")
+            Text("Cette app sert uniquement à autoriser la position. Le widget « MyMeteo » se charge du reste.")
                 .multilineTextAlignment(.center)
             Text(model.statusText)
                 .font(.headline)
@@ -23,7 +23,7 @@ struct ContentView: View {
             Button("Rafraîchir le widget") { WidgetCenter.shared.reloadAllTimelines() }
                 .buttonStyle(.bordered)
             if model.isDenied {
-                Text("Position refusée : activez-la dans Réglages > Confidentialité > Service de localisation > Météo CarPlay.")
+                Text("Position refusée : activez-la dans Réglages > Confidentialité > Service de localisation > MyMeteo.")
                     .font(.footnote)
                     .multilineTextAlignment(.center)
             }

@@ -25,14 +25,15 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Météo CarPlay
+        CFBundleDisplayName: MyMeteo
         CFBundleDevelopmentRegion: fr
         UILaunchScreen: {}
-        NSLocationWhenInUseUsageDescription: "Météo CarPlay utilise votre position pour afficher la météo de votre commune dans le widget."
+        NSLocationWhenInUseUsageDescription: "MyMeteo utilise votre position pour afficher la météo de votre commune dans le widget."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.pourunouieternel.meteocarplay.app
         GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   MeteoCarPlayWidget:
     type: app-extension
     platform: iOS
@@ -45,12 +46,12 @@ targets:
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: Météo CarPlay
+        CFBundleDisplayName: MyMeteo
         CFBundleDevelopmentRegion: fr
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
         NSWidgetWantsLocation: true
-        NSLocationWhenInUseUsageDescription: "Le widget Météo CarPlay utilise votre position pour afficher la météo de votre commune."
+        NSLocationWhenInUseUsageDescription: "Le widget MyMeteo utilise votre position pour afficher la météo de votre commune."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.pourunouieternel.meteocarplay.app.Widget

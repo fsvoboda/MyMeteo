@@ -1,4 +1,4 @@
-# Météo CarPlay
+# MyMeteo
 
 Un widget pour l'écran CarPlay (et l'écran d'accueil de l'iPhone), en petite taille, lisible de loin : texte blanc sur fond noir, gros caractères, rien sur quoi appuyer.
 
@@ -26,7 +26,7 @@ Prérequis : un Mac avec Xcode 26 et un iPhone sous iOS 26.
 6. **Activer le mode développeur** sur l'iPhone : Réglages > Confidentialité et sécurité > Mode développeur, activer, redémarrer l'iPhone et confirmer.
 7. Cliquer sur **Lancer** (le triangle) dans Xcode. Au premier lancement, si l'iPhone refuse d'ouvrir l'app : Réglages > Général > VPN et gestion de l'appareil, faire confiance à votre profil développeur.
 8. Dans l'app, appuyer sur **Autoriser la position** puis choisir « Lors de l'utilisation de l'app » (ou « Autoriser pendant l'utilisation »).
-9. **Ajouter le widget à l'écran d'accueil CarPlay** : sur l'iPhone, ajouter le widget « Météo CarPlay » (petite taille) à l'écran d'accueil comme n'importe quel widget ; il apparaît aussi sur CarPlay dans la vue des widgets (réglages d'affichage de CarPlay : Réglages > Général > CarPlay > votre voiture, et glisser vers l'écran des widgets dans la voiture).
+9. **Ajouter le widget à l'écran d'accueil CarPlay** : sur l'iPhone, ajouter le widget « MyMeteo » (petite taille) à l'écran d'accueil comme n'importe quel widget ; il apparaît aussi sur CarPlay dans la vue des widgets (réglages d'affichage de CarPlay : Réglages > Général > CarPlay > votre voiture, et glisser vers l'écran des widgets dans la voiture).
 10. **Réinstaller tous les 7 jours** : avec un compte gratuit, l'app expire au bout de 7 jours. Rebrancher l'iPhone et relancer depuis Xcode (le triangle). Vos réglages sont conservés.
 
 ## Tester avec CarPlay Simulator
