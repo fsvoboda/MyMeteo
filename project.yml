@@ -1,0 +1,65 @@
+name: MeteoCarPlay
+options:
+  bundleIdPrefix: fr.pourunouieternel.meteocarplay      # À CHANGER (voir README)
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"    # iPhone
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  MeteoCore:
+    path: Packages/MeteoCore
+targets:
+  MeteoCarPlay:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - target: MeteoCarPlayWidget
+      - package: MeteoCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Météo CarPlay
+        CFBundleDevelopmentRegion: fr
+        UILaunchScreen: {}
+        NSLocationWhenInUseUsageDescription: "Météo CarPlay utilise votre position pour afficher la météo de votre commune dans le widget."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.pourunouieternel.meteocarplay.app
+        GENERATE_INFOPLIST_FILE: NO
+  MeteoCarPlayWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget]
+    dependencies:
+      - package: MeteoCore
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: CoreLocation.framework
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Météo CarPlay
+        CFBundleDevelopmentRegion: fr
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        NSWidgetWantsLocation: true
+        NSLocationWhenInUseUsageDescription: "Le widget Météo CarPlay utilise votre position pour afficher la météo de votre commune."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.pourunouieternel.meteocarplay.app.Widget
+        GENERATE_INFOPLIST_FILE: NO
+schemes:
+  MeteoCarPlay:
+    build:
+      targets:
+        MeteoCarPlay: all
+        MeteoCarPlayWidget: all
+    run:
+      config: Debug
