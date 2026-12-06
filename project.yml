@@ -1,3 +1,6 @@
+include:
+  - path: project.local.yml
+    required: false     # fichier local non versionné : identifiant d'équipe Apple
 name: MeteoCarPlay
 options:
   bundleIdPrefix: fr.pourunouieternel.meteocarplay      # À CHANGER (voir README)

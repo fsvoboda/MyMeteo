@@ -18,10 +18,10 @@ Prérequis : un Mac avec Xcode 26 et un iPhone sous iOS 26.
 
 1. Installer XcodeGen (une seule fois) : `brew install xcodegen`.
 2. Dans le dossier `MeteoCarPlay`, lancer : `xcodegen generate`. Cela crée `MeteoCarPlay.xcodeproj`. Ouvrir ce fichier dans Xcode.
-3. **Changer le Bundle Identifier** (sans cela Apple refuse, `com.example` est pris) :
+3. **Changer le Bundle Identifier** (sans cela Apple refuse, l'identifiant du dépôt est déjà pris par son auteur) :
    - Cliquer sur le projet `MeteoCarPlay` en haut à gauche, cible **MeteoCarPlay** puis onglet *Signing & Capabilities*. Mettre par exemple `fr.votrenom.MeteoCarPlay`.
    - Cible **MeteoCarPlayWidget** : mettre le même identifiant suivi de `.Widget`, par exemple `fr.votrenom.MeteoCarPlay.Widget`. Il doit commencer exactement par l'identifiant de l'app.
-4. **Choisir votre Personal Team** dans *Team*, pour les deux cibles. Si la liste est vide : Xcode > Réglages > Comptes, ajouter votre identifiant Apple.
+4. **Choisir votre Personal Team** dans *Team*, pour les deux cibles. Astuce : pour ne pas le refaire à chaque `xcodegen generate`, créer un fichier `project.local.yml` (ignoré par git) contenant `settings:` puis `  base:` puis `    DEVELOPMENT_TEAM: VOTRE_ID_EQUIPE`. Si la liste est vide : Xcode > Réglages > Comptes, ajouter votre identifiant Apple.
 5. **Brancher l'iPhone** au Mac par câble, le déverrouiller et accepter « Faire confiance à cet ordinateur ». Le choisir dans la barre du haut de Xcode (à la place du simulateur).
 6. **Activer le mode développeur** sur l'iPhone : Réglages > Confidentialité et sécurité > Mode développeur, activer, redémarrer l'iPhone et confirmer.
 7. Cliquer sur **Lancer** (le triangle) dans Xcode. Au premier lancement, si l'iPhone refuse d'ouvrir l'app : Réglages > Général > VPN et gestion de l'appareil, faire confiance à votre profil développeur.
