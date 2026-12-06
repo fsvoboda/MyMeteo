@@ -27,6 +27,10 @@ struct ContentView: View {
                     .font(.footnote)
                     .multilineTextAlignment(.center)
             }
+            Text("Application développée par Franck Svoboda")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(.top, 24)
         }
         .padding()
     }
