@@ -7,5 +7,6 @@ struct MeteoWidgetBundle: WidgetBundle {
         MeteoWidget()
         ThemeWidget()
         WeddingWidget()
+        DaylightWidget()
     }
 }

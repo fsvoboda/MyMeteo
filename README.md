@@ -66,6 +66,25 @@ Le widget se rafraîchit environ toutes les heures : un événement ajouté ou m
 
 Confidentialité : le texte ou la position du lieu est envoyé au service de cartes d'Apple pour trouver la ville, et la position seule à Open-Meteo pour la météo. Les titres de vos événements restent sur l'iPhone.
 
+## Quatrième widget : « Lumière du jour »
+
+Un widget en petite taille, pensé pour l'écran CarPlay : gros caractères, fort contraste, rien sur quoi appuyer. Les trois autres widgets ne changent pas.
+
+### Ce qu'il affiche
+
+1. **La commune** où vous êtes (suivie par le GPS).
+2. **Le prochain moment**, avec un grand décompte qui avance tout seul : « Lever dans », « Fin dorée dans » (pendant l'heure dorée du matin), « Heure dorée dans » ou « Coucher dans ».
+3. **Les heures de lever et de coucher** du soleil, au format « 8h42 », à l'heure de votre iPhone.
+4. **Les heures dorées** du matin (du lever jusqu'à ce que le soleil soit à 6° au-dessus de l'horizon) et du soir (de 6° jusqu'au coucher). Si la place manque, seule celle en cours ou à venir est gardée.
+
+Une fois le soleil couché, le widget montre les heures du lendemain et l'annonce (« Demain · lever dans »). Là où le soleil ne se lève ou ne se couche pas (régions polaires), il l'indique ou met un tiret à la place de l'heure manquante.
+
+### Position et mises à jour
+
+Les heures sont calculées sur l'iPhone : aucune connexion n'est nécessaire pour elles (seul le nom de la commune est demandé au service de cartes d'Apple). Elles sont précises à une ou deux minutes près, sans tenir compte du relief ni des nuages.
+
+Le widget vérifie la position environ toutes les heures. Si elle manque, il garde la dernière connue, avec une petite horloge à côté du nom. Il utilise la même autorisation de position que les autres widgets.
+
 ## Installation (Xcode, compte Apple gratuit)
 
 Prérequis : un Mac avec Xcode 26 et un iPhone sous iOS 26.
@@ -97,7 +116,7 @@ Le fichier `Packages/MeteoCore/Sources/MeteoCore/Config.swift` contient `meteoFr
 
 ## Vérifier la logique sans Xcode
 
-Dans `Packages/MeteoCore` : `swift test` (41 tests : lecture d'Open-Meteo, prévisions sur trois jours, lecture des alertes, choix de la ville de région, textes affichés, choix du prochain événement, calcul de l'heure dorée).
+Dans `Packages/MeteoCore` : `swift test` (49 tests : lecture d'Open-Meteo, prévisions sur trois jours, lecture des alertes, choix de la ville de région, textes affichés, choix du prochain événement, calcul du lever, du coucher et des heures dorées, prochain moment de lumière).
 
 ## Limites à connaître
 

@@ -12,8 +12,8 @@ public enum Sun {
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = .gmt
         guard let midnight = utc.date(from: DateComponents(year: year, month: month, day: day)),
-              let start = descent(to: goldenElevation, midnightUTC: midnight, latitude: latitude, longitude: longitude),
-              let sunset = descent(to: sunsetElevation, midnightUTC: midnight, latitude: latitude, longitude: longitude),
+              let start = crossing(of: goldenElevation, rising: false, midnightUTC: midnight, latitude: latitude, longitude: longitude),
+              let sunset = crossing(of: sunsetElevation, rising: false, midnightUTC: midnight, latitude: latitude, longitude: longitude),
               sunset > start
         else { return nil }
         return DateInterval(start: start, end: sunset)
@@ -29,11 +29,36 @@ public enum Sun {
         return eveningGoldenHour(year: year, month: month, day: day, latitude: latitude, longitude: longitude)
     }
 
-    /// Instant de l'après-midi où le soleil passe sous `elevation` degrés.
-    static func descent(to elevation: Double, midnightUTC: Date, latitude: Double, longitude: Double) -> Date? {
+    /// Lever, coucher et bornes des heures dorées d'un jour civil sur place.
+    public static func day(year: Int, month: Int, day: Int, latitude: Double, longitude: Double) -> SunDay {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = .gmt
+        guard let midnight = utc.date(from: DateComponents(year: year, month: month, day: day)) else { return SunDay() }
+        func instant(_ elevation: Double, rising: Bool) -> Date? {
+            crossing(of: elevation, rising: rising, midnightUTC: midnight, latitude: latitude, longitude: longitude)
+        }
+        return SunDay(sunrise: instant(sunsetElevation, rising: true),
+                      morningGoldenEnd: instant(goldenElevation, rising: true),
+                      eveningGoldenStart: instant(goldenElevation, rising: false),
+                      sunset: instant(sunsetElevation, rising: false))
+    }
+
+    /// Même calcul pour le jour d'une date lue dans le calendrier donné.
+    public static func day(on date: Date, latitude: Double, longitude: Double, calendar: Calendar = .current) -> SunDay {
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = calendar.timeZone
+        let c = gregorian.dateComponents([.year, .month, .day], from: date)
+        guard let year = c.year, let month = c.month, let day = c.day else { return SunDay() }
+        return self.day(year: year, month: month, day: day, latitude: latitude, longitude: longitude)
+    }
+
+    /// Instant où le soleil franchit `elevation` degrés, en montant (matin) ou en descendant (soir).
+    static func crossing(of elevation: Double, rising: Bool, midnightUTC: Date,
+                         latitude: Double, longitude: Double) -> Date? {
         let rad = Double.pi / 180
-        // Première estimation vers 18 h locales, puis affinage à l'instant trouvé.
-        var minutes = 1080 - 4 * longitude
+        // Première estimation vers 6 h ou 18 h locales, puis affinage à l'instant trouvé.
+        var minutes = (rising ? 360 : 1080) - 4 * longitude
+        let side: Double = rising ? -1 : 1
         for _ in 0..<3 {
             let julianDay = (midnightUTC.timeIntervalSince1970 + minutes * 60) / 86_400 + 2_440_587.5
             let t = (julianDay - 2_451_545) / 36_525
@@ -55,8 +80,34 @@ public enum Sun {
             let cosHourAngle = (sin(elevation * rad) - sin(latitude * rad) * sin(declination))
                 / (cos(latitude * rad) * cos(declination))
             guard abs(cosHourAngle) <= 1 else { return nil }
-            minutes = 720 - 4 * longitude - equationOfTime + 4 * acos(cosHourAngle) / rad
+            minutes = 720 - 4 * longitude - equationOfTime + side * 4 * acos(cosHourAngle) / rad
         }
         return midnightUTC.addingTimeInterval(minutes * 60)
+    }
+}
+
+/// Moments solaires d'un jour. Une valeur est `nil` si le soleil ne franchit pas la hauteur (régions polaires).
+public struct SunDay: Equatable, Sendable {
+    public var sunrise: Date?
+    /// Fin de l'heure dorée du matin (soleil à +6°).
+    public var morningGoldenEnd: Date?
+    /// Début de l'heure dorée du soir (soleil à +6°).
+    public var eveningGoldenStart: Date?
+    public var sunset: Date?
+
+    public init(sunrise: Date? = nil, morningGoldenEnd: Date? = nil,
+                eveningGoldenStart: Date? = nil, sunset: Date? = nil) {
+        self.sunrise = sunrise
+        self.morningGoldenEnd = morningGoldenEnd
+        self.eveningGoldenStart = eveningGoldenStart
+        self.sunset = sunset
+    }
+
+    public var morningGolden: DateInterval? { Self.interval(sunrise, morningGoldenEnd) }
+    public var eveningGolden: DateInterval? { Self.interval(eveningGoldenStart, sunset) }
+
+    private static func interval(_ start: Date?, _ end: Date?) -> DateInterval? {
+        guard let start, let end, end > start else { return nil }
+        return DateInterval(start: start, end: end)
     }
 }
