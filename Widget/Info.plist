@@ -21,7 +21,7 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Le widget « Prochain mariage » lit votre calendrier pour afficher votre prochain mariage.</string>
+	<string>Le widget « Prochain événement PUOE » lit votre calendrier pour afficher votre prochain événement.</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>

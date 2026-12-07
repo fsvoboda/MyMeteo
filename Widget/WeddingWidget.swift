@@ -9,7 +9,7 @@ struct WeddingWidget: Widget {
             WeddingWidgetView(entry: entry)
                 .containerBackground(.black, for: .widget)
         }
-        .configurationDisplayName("Prochain mariage")
+        .configurationDisplayName("Prochain événement PUOE")
         .description("Compte à rebours, lieu, météo et heure dorée du prochain événement « PUOE » de votre calendrier.")
         .supportedFamilies([.systemSmall])
     }

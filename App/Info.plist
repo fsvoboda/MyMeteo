@@ -21,7 +21,7 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>MyMeteo lit votre calendrier pour afficher votre prochain mariage dans le widget.</string>
+	<string>MyMeteo lit votre calendrier pour afficher votre prochain événement PUOE dans le widget.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>MyMeteo utilise votre position pour afficher la météo de votre commune dans le widget.</string>
 	<key>UILaunchScreen</key>

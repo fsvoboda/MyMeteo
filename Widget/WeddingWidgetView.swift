@@ -25,7 +25,7 @@ struct WeddingWidgetView: View {
                     content(wedding, isStale: isStale, details: 0)
                 }
             case .noEvent:
-                message("Aucun mariage à venir")
+                message("Aucun événement PUOE")
             case .denied:
                 message("Ouvrez MyMétéo pour autoriser le calendrier")
             case .unavailable:

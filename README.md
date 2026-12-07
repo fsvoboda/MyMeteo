@@ -34,7 +34,7 @@ Comme le premier widget, il garde les dernières prévisions connues si le rése
 - Sans image, le widget affiche un fond dégradé du bleu nuit au bleu glacier.
 - Pour changer la couleur de l'heure ou le nom de l'image : `Widget/ThemeWidgetView.swift`, tout en haut (`ThemeStyle`).
 
-## Troisième widget : « Prochain mariage »
+## Troisième widget : « Prochain événement PUOE »
 
 Un widget en petite taille, pensé pour l'écran CarPlay : gros caractères, fort contraste, rien sur quoi appuyer. Les deux autres widgets ne changent pas.
 
@@ -59,8 +59,8 @@ Si la place manque, les dernières informations de la liste disparaissent en pre
 Ouvrez MyMeteo et appuyez sur **Autoriser le calendrier**, puis choisissez l'accès complet (nécessaire pour lire les événements). MyMeteo ne modifie rien dans votre calendrier.
 
 - « Ouvrez MyMétéo pour autoriser le calendrier » : l'accès n'est pas accordé.
-- « Aucun mariage à venir » : aucun événement « PUOE » trouvé.
-- Si le calendrier ne peut pas être lu (iPhone verrouillé, par exemple), le widget garde le dernier mariage connu, avec une petite horloge. À défaut : « Calendrier indisponible ».
+- « Aucun événement PUOE » : aucun événement « PUOE » trouvé.
+- Si le calendrier ne peut pas être lu (iPhone verrouillé, par exemple), le widget garde le dernier événement connu, avec une petite horloge. À défaut : « Calendrier indisponible ».
 
 Le widget se rafraîchit environ toutes les heures : un événement ajouté ou modifié n'apparaît donc pas immédiatement (ouvrir MyMeteo accélère la mise à jour).
 
@@ -79,7 +79,7 @@ Prérequis : un Mac avec Xcode 26 et un iPhone sous iOS 26.
 5. **Brancher l'iPhone** au Mac par câble, le déverrouiller et accepter « Faire confiance à cet ordinateur ». Le choisir dans la barre du haut de Xcode (à la place du simulateur).
 6. **Activer le mode développeur** sur l'iPhone : Réglages > Confidentialité et sécurité > Mode développeur, activer, redémarrer l'iPhone et confirmer.
 7. Cliquer sur **Lancer** (le triangle) dans Xcode. Au premier lancement, si l'iPhone refuse d'ouvrir l'app : Réglages > Général > VPN et gestion de l'appareil, faire confiance à votre profil développeur.
-8. Dans l'app, appuyer sur **Autoriser la position** puis choisir « Lors de l'utilisation de l'app » (ou « Autoriser pendant l'utilisation »). Pour le widget « Prochain mariage », appuyer aussi sur **Autoriser le calendrier**.
+8. Dans l'app, appuyer sur **Autoriser la position** puis choisir « Lors de l'utilisation de l'app » (ou « Autoriser pendant l'utilisation »). Pour le widget « Prochain événement PUOE », appuyer aussi sur **Autoriser le calendrier**.
 9. **Ajouter le widget à l'écran d'accueil CarPlay** : sur l'iPhone, ajouter le widget « MyMeteo » (petite taille) à l'écran d'accueil comme n'importe quel widget ; il apparaît aussi sur CarPlay dans la vue des widgets (réglages d'affichage de CarPlay : Réglages > Général > CarPlay > votre voiture, et glisser vers l'écran des widgets dans la voiture).
 10. **Réinstaller tous les 7 jours** : avec un compte gratuit, l'app expire au bout de 7 jours. Rebrancher l'iPhone et relancer depuis Xcode (le triangle). Vos réglages sont conservés.
 
@@ -97,7 +97,7 @@ Le fichier `Packages/MeteoCore/Sources/MeteoCore/Config.swift` contient `meteoFr
 
 ## Vérifier la logique sans Xcode
 
-Dans `Packages/MeteoCore` : `swift test` (41 tests : lecture d'Open-Meteo, prévisions sur trois jours, lecture des alertes, choix de la ville de région, textes affichés, choix du prochain mariage, calcul de l'heure dorée).
+Dans `Packages/MeteoCore` : `swift test` (41 tests : lecture d'Open-Meteo, prévisions sur trois jours, lecture des alertes, choix de la ville de région, textes affichés, choix du prochain événement, calcul de l'heure dorée).
 
 ## Limites à connaître
 
