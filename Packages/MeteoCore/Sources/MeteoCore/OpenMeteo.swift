@@ -84,6 +84,20 @@ public enum OpenMeteo {
         return c.url!
     }
 
+    /// Prévision d'un seul jour (« 2027-06-19 ») ; la réponse se lit avec `parseDaily`.
+    public static func dayURL(latitude: Double, longitude: Double, day: String) -> URL {
+        var c = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
+        c.queryItems = [
+            .init(name: "latitude", value: String(format: "%.4f", latitude)),
+            .init(name: "longitude", value: String(format: "%.4f", longitude)),
+            .init(name: "daily", value: "temperature_2m_max,temperature_2m_min,weather_code"),
+            .init(name: "start_date", value: day),
+            .init(name: "end_date", value: day),
+            .init(name: "timezone", value: "auto"),
+        ]
+        return c.url!
+    }
+
     private struct DailyResponse: Decodable {
         struct Daily: Decodable {
             let time: [String]

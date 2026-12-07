@@ -32,6 +32,7 @@ targets:
         CFBundleDevelopmentRegion: fr
         UILaunchScreen: {}
         NSLocationWhenInUseUsageDescription: "MyMeteo utilise votre position pour afficher la météo de votre commune dans le widget."
+        NSCalendarsFullAccessUsageDescription: "MyMeteo lit votre calendrier pour afficher votre prochain mariage dans le widget."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.pourunouieternel.meteocarplay.app
@@ -46,6 +47,7 @@ targets:
       - sdk: WidgetKit.framework
       - sdk: SwiftUI.framework
       - sdk: CoreLocation.framework
+      - sdk: EventKit.framework
     info:
       path: Widget/Info.plist
       properties:
@@ -55,6 +57,7 @@ targets:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
         NSWidgetWantsLocation: true
         NSLocationWhenInUseUsageDescription: "Le widget MyMeteo utilise votre position pour afficher la météo de votre commune."
+        NSCalendarsFullAccessUsageDescription: "Le widget « Prochain mariage » lit votre calendrier pour afficher votre prochain mariage."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.pourunouieternel.meteocarplay.app.Widget
