@@ -12,6 +12,28 @@ Le widget se rafraîchit environ toutes les 20 minutes (iOS reste libre de déca
 
 Sources : Open-Meteo (météo, gratuit, sans clé) et Meteoalarm (vigilance, public, sans clé). Aucun compte à créer.
 
+## Second widget : « MyMéteo Thème »
+
+En plus du widget « MyMéteo », l'extension propose un second widget, **MyMéteo Thème** (petite taille uniquement), pensé pour l'écran CarPlay : gros caractères, fort contraste, rien sur quoi appuyer. Le premier widget ne change pas.
+
+Il affiche, sur une image illustrée en fond :
+
+1. **L'heure**, en gros, en rouge profond sur un bandeau clair. Les secondes sont affichées et elle avance toute seule.
+2. **La date** en toutes lettres (par exemple « 6 décembre »), qui change à minuit.
+3. **Les prévisions sur trois jours** (aujourd'hui, demain, après-demain) pour la commune suivie par le GPS : jour abrégé, petite icône du temps, température maximale puis minimale.
+
+Comme le premier widget, il garde les dernières prévisions connues si le réseau ou la position manquent (et ne les garde que si vous êtes resté au même endroit). Les jours déjà passés disparaissent d'eux-mêmes.
+
+### Où déposer vos images de fond
+
+- Dossier : `Widget/Themes.xcassets/ThemeFond1.imageset/`
+- Nom : `ThemeFond1` (par exemple `ThemeFond1.png`). Le plus simple : ouvrir le projet dans Xcode, ouvrir `Widget/Themes.xcassets`, et glisser votre image dans la case « Universal » de `ThemeFond1`.
+- Taille conseillée : image carrée d'environ 720 x 720 pixels (au minimum 480 x 480). Les parties importantes au centre : le haut est couvert par l'heure et le bas par les prévisions.
+- Vos images ne sont pas envoyées dans le dépôt public (elles sont ignorées par git), seul le fichier de description du dossier l'est.
+- L'image s'affiche en couleurs réelles, y compris sur CarPlay (où le widget est teinté : l'heure y passe en blanc sur bandeau sombre).
+- Sans image, le widget affiche un fond dégradé du bleu nuit au bleu glacier.
+- Pour changer la couleur de l'heure ou le nom de l'image : `Widget/ThemeWidgetView.swift`, tout en haut (`ThemeStyle`).
+
 ## Installation (Xcode, compte Apple gratuit)
 
 Prérequis : un Mac avec Xcode 26 et un iPhone sous iOS 26.
@@ -43,7 +65,7 @@ Le fichier `Packages/MeteoCore/Sources/MeteoCore/Config.swift` contient `meteoFr
 
 ## Vérifier la logique sans Xcode
 
-Dans `Packages/MeteoCore` : `swift test` (18 tests : lecture d'Open-Meteo, lecture des alertes, choix de la ville de région, textes affichés).
+Dans `Packages/MeteoCore` : `swift test` (24 tests : lecture d'Open-Meteo, prévisions sur trois jours, lecture des alertes, choix de la ville de région, textes affichés).
 
 ## Limites à connaître
 

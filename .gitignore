@@ -4,3 +4,10 @@ xcuserdata/
 DerivedData/
 .DS_Store
 project.local.yml
+
+# Images de fond du widget « MyMéteo Thème » (les images de l'utilisateur ne sont pas versionnées ; seuls les Contents.json le sont)
+Widget/Themes.xcassets/**/*.png
+Widget/Themes.xcassets/**/*.jpg
+Widget/Themes.xcassets/**/*.jpeg
+Widget/Themes.xcassets/**/*.heic
+Themes-sources/

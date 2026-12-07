@@ -33,6 +33,7 @@ struct ContentView: View {
                 .padding(.top, 24)
         }
         .padding()
+        .onAppear { WidgetCenter.shared.reloadAllTimelines() }
     }
 }
 

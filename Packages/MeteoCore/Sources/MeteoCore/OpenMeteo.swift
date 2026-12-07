@@ -69,4 +69,43 @@ public enum OpenMeteo {
             rainAmount: amounts.reduce(0, +)
         )
     }
+
+    // MARK: - Prévisions sur trois jours
+
+    public static func dailyURL(latitude: Double, longitude: Double) -> URL {
+        var c = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
+        c.queryItems = [
+            .init(name: "latitude", value: String(format: "%.4f", latitude)),
+            .init(name: "longitude", value: String(format: "%.4f", longitude)),
+            .init(name: "daily", value: "temperature_2m_max,temperature_2m_min,weather_code"),
+            .init(name: "forecast_days", value: "3"),
+            .init(name: "timezone", value: "auto"),
+        ]
+        return c.url!
+    }
+
+    private struct DailyResponse: Decodable {
+        struct Daily: Decodable {
+            let time: [String]
+            let temperature_2m_max: [Double?]
+            let temperature_2m_min: [Double?]
+            let weather_code: [Int?]
+        }
+        let daily: Daily
+    }
+
+    /// Jusqu'à 3 jours, dans l'ordre. Un jour dont une valeur manque est ignoré.
+    public static func parseDaily(_ data: Data) throws -> [DailyForecast] {
+        guard let r = try? JSONDecoder().decode(DailyResponse.self, from: data) else {
+            throw OpenMeteoError.invalidResponse
+        }
+        let d = r.daily
+        let n = min(d.time.count, d.temperature_2m_max.count, d.temperature_2m_min.count, d.weather_code.count)
+        let days: [DailyForecast] = (0..<n).compactMap { i in
+            guard let hi = d.temperature_2m_max[i], let lo = d.temperature_2m_min[i], let code = d.weather_code[i] else { return nil }
+            return DailyForecast(day: d.time[i], maximum: hi, minimum: lo, weatherCode: code)
+        }
+        guard !days.isEmpty else { throw OpenMeteoError.invalidResponse }
+        return Array(days.prefix(3))
+    }
 }

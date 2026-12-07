@@ -5,5 +5,6 @@ import WidgetKit
 struct MeteoWidgetBundle: WidgetBundle {
     var body: some Widget {
         MeteoWidget()
+        ThemeWidget()
     }
 }

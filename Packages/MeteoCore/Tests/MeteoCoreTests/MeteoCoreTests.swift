@@ -168,3 +168,55 @@ private func alert(level: String, type: String, onset: String, expires: String,
         #expect(back == s)
     }
 }
+
+private let dailyJSON = Data("""
+{"daily":{"time":["2026-12-06","2026-12-07","2026-12-08"],"temperature_2m_max":[8.4,-0.2,3.5],"temperature_2m_min":[2.1,-4.6,null],"weather_code":[3,71,61]}}
+""".utf8)
+
+@Suite struct ForecastTests {
+    @Test func parseJoursIgnoreCeuxIncomplets() throws {
+        let d = try OpenMeteo.parseDaily(dailyJSON)
+        #expect(d.count == 2)
+        #expect(d[0] == DailyForecast(day: "2026-12-06", maximum: 8.4, minimum: 2.1, weatherCode: 3))
+        #expect(Presentation.temperature(d[1].minimum) == "-5°")
+    }
+
+    @Test func parseReponseInvalide() {
+        #expect(throws: OpenMeteoError.invalidResponse) { try OpenMeteo.parseDaily(Data("{}".utf8)) }
+        #expect(throws: OpenMeteoError.invalidResponse) {
+            try OpenMeteo.parseDaily(Data(#"{"daily":{"time":[],"temperature_2m_max":[],"temperature_2m_min":[],"weather_code":[]}}"#.utf8))
+        }
+    }
+
+    @Test func urlJournaliere() {
+        let s = OpenMeteo.dailyURL(latitude: 48.8566, longitude: 2.3522).absoluteString
+        #expect(s.contains("daily=temperature_2m_max,temperature_2m_min,weather_code") && s.contains("forecast_days=3"))
+    }
+
+    @Test(arguments: [("2026-12-06", "dim."), ("2026-12-07", "lun."), ("2026-12-08", "mar."), ("2026-12-12", "sam."), ("x", "")])
+    func jourAbrege(iso: String, expected: String) {
+        #expect(Presentation.shortDayFr(isoDay: iso) == expected)
+    }
+
+    @Test func dateEnToutesLettres() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "UTC")!
+        let d6 = cal.date(from: DateComponents(year: 2026, month: 12, day: 6, hour: 10))!
+        let d1 = cal.date(from: DateComponents(year: 2026, month: 2, day: 1, hour: 10))!
+        #expect(Presentation.dateFr(d6, calendar: cal) == "6 décembre")
+        #expect(Presentation.dateFr(d1, calendar: cal) == "1er février")
+        #expect(Presentation.isoDay(d6, calendar: cal) == "2026-12-06")
+    }
+
+    @Test func joursPassesDisparaissent() throws {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "UTC")!
+        let snap = ThemeSnapshot(commune: "X", latitude: 0, longitude: 0,
+                                 forecasts: try OpenMeteo.parseDaily(Data("""
+                                 {"daily":{"time":["2026-12-06","2026-12-07","2026-12-08"],"temperature_2m_max":[1,2,3],"temperature_2m_min":[0,1,2],"weather_code":[0,1,2]}}
+                                 """.utf8)), updatedAt: .now)
+        let next = cal.date(from: DateComponents(year: 2026, month: 12, day: 7, hour: 0, minute: 1))!
+        #expect(snap.upcoming(on: next, calendar: cal).map(\.day) == ["2026-12-07", "2026-12-08"])
+    }
+}
+
